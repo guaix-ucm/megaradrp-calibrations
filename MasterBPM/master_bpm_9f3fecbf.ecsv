@@ -1,0 +1,39 @@
+# %ECSV 1.0
+# ---
+# datatype:
+# - {name: row_start, datatype: int64}
+# - {name: row_end, datatype: int64}
+# - {name: col_start, datatype: int64}
+# - {name: col_end, datatype: int64}
+# - {name: flags, datatype: int64, description: OR of the flags of the defects of the region}
+# - {name: valid_from, datatype: string, description: 'Date (ISO 8601) from which the region applies, included; empty: always'}
+# - {name: valid_to, datatype: string, description: 'Date (ISO 8601) from which the region no longer applies; empty: still applies'}
+# - {name: comment, datatype: string}
+# meta: !!omap
+# - {envelope: 1}
+# - {instrument: MEGARA}
+# - {type: MasterBPMTable}
+# - {format: 2}
+# - {uuid: 2fe87b06-854b-4cb3-97b8-127f77b4553c}
+# - {profile: 9f3fecbf-376c-47ae-a188-313b7d829104}
+# - tags: {}
+# - shape: [4112, 4096]
+# - {coordinates: 'trimmed image, (row, column) counted from 0, both ends of the regions included'}
+# - flags: !!omap
+#   - {DEAD: 1}
+#   - {LOWRESP: 2}
+#   - {HOT: 4}
+#   - {REDUCED: 8}
+#   - {WARM: 16}
+#   - {TRAP: 32}
+#   - {UNSTABLE: 64}
+#   - {SATURATED: 128}
+#   - {COSMIC: 256}
+# - {description: 'Bad pixel mask of the MEGARA detector, regions of defects with their dates'}
+# - {source: 'converted from master_bpm_9f3fecbf.fits.gz, UUID 95bdd60d-6626-49f9-9bc6-c953cff5face'}
+# - references:
+#   - {note: Format of the bad pixel masks, url: 'https://github.com/guaix-ucm/megaradrp/issues/436'}
+#   - {note: Dead segment of column 2550 in rows 2056-2176, url: 'https://github.com/guaix-ucm/megaradrp-calibrations/issues/9'}
+# schema: astropy-2.0
+row_start row_end col_start col_end flags valid_from valid_to comment
+2056 2176 2550 2550 1 "" "" "column 2550, dead segment from the first row of amplifier 2"
