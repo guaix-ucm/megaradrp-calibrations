@@ -40,9 +40,27 @@ The files are:
   between which it applies (`valid_from`, included, and `valid_to`,
   excluded; empty for no limit). The mask of an image is the OR of the
   regions valid on its date. The pipeline interpolates the pixels that are
-  dead, of low response or hot; the others are only marked. The tables
-  replace the FITS masks of the datasets up to 2026.12.22, with the same
-  pixels; they are read by megaradrp 0.31 and numina 0.43 or later.
+  dead, of low response or hot; the others are only marked.
+
+  The table of the profile ca3558e3 was measured in the public archive of
+  GTC, from July 2018 to August 2024: the response of the pixels in the
+  fiber flats and their dark current in long exposures. A pixel is dead if
+  its response relative to its neighbours is below 0.2, of low response
+  below 0.8 and of reduced response below 0.9; it is hot if its dark
+  current is 60 e-/h or more and warm if it is 15 e-/h or more. The defects
+  change mostly in four stops of the instrument (`events` in the header).
+  The date on which a defect appeared is known only within an interval
+  without data, and the defect is marked in the whole interval. The hot and
+  warm pixels present in the first long exposure, of 2018-08-20, start on
+  that date: at least one of them was not hot in 2017.
+
+  The archive has no data of the profile 9f3fecbf yet. Its table has the
+  dead, low response and reduced response pixels of the last data of the
+  other profile, without dates, and no hot or warm pixels.
+
+  The tables replace the FITS masks of the datasets up to 2026.12.22, which
+  had only the dead segment of column 2550 (rows 2056-2176); they are read
+  by megaradrp 0.31 and numina 0.43 or later.
 
 The catalogs and the extinction table do not depend on the profile.
 
